@@ -10,28 +10,28 @@ description: 把 deck-writer 產出的 Markdown 內容渲染為一份 slides.htm
 
 ---
 
-## 與 keynote skill 的關係
+## 本 skill 的輸出與定位
 
-兩條平行的渲染路徑，**共用 deck-writer 的內容輸入**：
+輸入是 deck-writer 的 Markdown（或使用者直接提供的內容），輸出一份 `slides.html` 加上 per-slide PNG（@1x + @2x）：
 
-| 維度 | keynote skill | slide-html skill（本 skill） |
-|---|---|---|
-| 渲染引擎 | Pencil CLI | Playwright (Chromium) |
-| 輸出格式 | `.pen` 檔（＋可選 PDF） | `slides.html` ＋ per-slide PNG（@1x + @2x） |
-| 美學決策 | Pencil style archetype | 自定 HTML/CSS（frontend-design 主導） |
-| 表格 / chart / mermaid | 手工拼裝 | 原生 `<table>` / SVG / 預渲 mermaid |
-| 後續編輯 | Pencil app 視覺拖拉 | 改 HTML/CSS（程式碼） |
-| 適合 | 視覺探索、保留可編輯 canvas | 最終交付 image、IG 輪播、固定尺寸 |
-| CJK 字型 | Pencil 內建有限 | 完整支援（Google Fonts / Noto） |
+| 維度 | slide-html（本 skill） |
+|---|---|
+| 渲染引擎 | Playwright (Chromium) |
+| 輸出格式 | `slides.html` ＋ per-slide PNG（@1x + @2x） |
+| 美學決策 | 自定 HTML/CSS（frontend-design 主導） |
+| 表格 / chart / mermaid | 原生 `<table>` / SVG / 預渲 mermaid |
+| 後續編輯 | 改 HTML/CSS（程式碼） |
+| 適合 | 最終交付 image、IG 輪播、固定尺寸 |
+| CJK 字型 | 完整支援（Google Fonts / Noto） |
 
-選擇原則：**最終要 image / PNG / 固定尺寸 → 走 slide-html**；要繼續視覺微調 / 編輯 → 走 keynote。
+最終要 image / PNG / 固定尺寸的投影片，就走這條路徑。
 
 ---
 
 ## 觸發
 
 - 「把這份 Markdown 做成 PNG 輪播」「IG 輪播圖」「固定尺寸投影片」
-- 「用 HTML 做投影片」「不要用 Pencil，改 HTML」
+- 「用 HTML 做投影片」「把內容輸出成圖檔」
 - 「截圖成 1024×1024」之類的具體尺寸需求
 - 使用者已提供 / 已用 deck-writer 產出 Markdown，要進一步輸出 image
 
@@ -67,7 +67,7 @@ test -d <repo>/_runtime/node_modules && echo "ready" || echo "needs npm install"
 - **1:1 — 1024×1024**（精簡 IG / OG 圖、平台縮圖）
 - **自訂** — 使用者輸入
 
-### 字級紅線（與 keynote skill 同步）
+### 字級紅線
 
 | 角色 | 最小字級（以 1080×1080 為基準） |
 |---|---|
@@ -321,7 +321,7 @@ Done. M PNGs in <outDir>
 ```
 觸發
  → Phase 0 確認 _runtime/node_modules 存在
- → Phase 1 問比例與尺寸（與 keynote skill 對齊）
+ → Phase 1 問比例與尺寸
  → Phase 2 frontend-design 四問 → CSS / web fonts，徵詢同意
  → Phase 3 組 slides.html → node render.mjs（背景跑） → out/*.png
  → Phase 4 抽檢 3 張 + 回報

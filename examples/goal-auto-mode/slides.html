@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Claude Code /goal + Auto Mode · v3 brutalist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --slide-w: 1080px;
+  --slide-h: 1080px;
+  --pad-x: 80px;
+  --pad-y: 80px;
+  --bg: #FFFFFF;
+  --ink: #0A0A0A;
+  --sub: #707070;
+  --rule: #E5E5E5;
+  --accent: #FF3025;
+  --accent-soft: #FFE5E3;
+  --code-bg: #0A0A0A;
+  --code-ink: #FFFFFF;
+  --display: 'Funnel Display', 'Archivo Black', 'Noto Sans TC', sans-serif;
+  --body: 'Funnel Sans', 'Noto Sans TC', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: #1a1a1a;
+  font-family: var(--body);
+  color: var(--ink);
+}
+.slide {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  margin: 32px auto;
+  padding: var(--pad-y) var(--pad-x);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 24px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* tiny page number top-right */
+.pagenum {
+  position: absolute;
+  top: var(--pad-y);
+  right: var(--pad-x);
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--sub);
+}
+.pagenum .total { color: var(--ink); }
+
+/* a section-kicker like "FEATURE · 01" */
+.kicker {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ============== SLIDE 01 — Hero ============== */
+.s1-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.s1-kicker {
+  margin-top: 8px;
+}
+.s1-hero {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 300px;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  margin: 36px 0 28px;
+}
+.s1-statement {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin-bottom: 14px;
+  max-width: 920px;
+}
+.s1-statement .accent { color: var(--accent); }
+.s1-footer {
+  margin-top: auto;
+}
+.brutal-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--ink);
+  margin-bottom: 22px;
+}
+.s1-meta {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.s1-toc {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sub);
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.s1-toc .num { color: var(--accent); margin-right: 8px; font-weight: 700; }
+.s1-toc .item { white-space: nowrap; }
+
+/* ============== SLIDE 02 — Three things ============== */
+.s2-body { flex: 1; display: flex; flex-direction: column; }
+.s2-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 108px;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 30px 0 12px;
+}
+.s2-title .mono-inline {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.78em;
+  letter-spacing: -0.02em;
+}
+.s2-subtitle {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--sub);
+  margin-bottom: 32px;
+  max-width: 880px;
+}
+.s2-code {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--mono);
+  font-size: 20px;
+  line-height: 1.55;
+  padding: 22px 26px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 26px;
+}
+.s2-code .cmd { color: var(--accent); font-weight: 700; }
+.s2-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 36px;
+}
+.s2-list li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ink);
+  font-size: 21px;
+  line-height: 1.38;
+  align-items: baseline;
+}
+.s2-list .num {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--accent);
+  letter-spacing: 0;
+}
+.s2-list .text strong {
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 2px;
+  font-size: 22px;
+}
+.s2-list .text span {
+  color: var(--sub);
+  font-size: 19px;
+}
+
+/* ============== SLIDE 03 — HOW vs DONE ============== */
+.s3-body { flex: 1; display: flex; flex-direction: column; }
+.s3-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 108px;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  margin: 30px 0 12px;
+}
+.s3-subtitle {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--sub);
+  margin-bottom: 26px;
+}
+.s3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 24px;
+  border-top: 6px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.s3-col {
+  padding: 18px 24px 18px 0;
+}
+.s3-col:last-child {
+  padding-left: 24px;
+  padding-right: 0;
+  border-left: 1px solid var(--ink);
+}
+.s3-tag {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sub);
+  margin-bottom: 6px;
+}
+.s3-col.alt .s3-tag { color: var(--accent); }
+.s3-h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.s3-h3 .mono-inline {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.84em;
+}
+.s3-col ul { list-style: none; padding: 0; }
+.s3-col li {
+  font-size: 20px;
+  line-height: 1.35;
+  padding: 7px 0;
+  color: var(--ink);
+}
+.s3-translate {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 22px 26px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  column-gap: 18px;
+  row-gap: 8px;
+  align-items: center;
+}
+.s3-translate .label {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.s3-translate .biz {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--bg);
+  letter-spacing: -0.01em;
+}
+.s3-translate .arrow {
+  grid-column: 1 / -1;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin: 2px 0;
+}
+.s3-translate .cond {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--bg);
+  background: rgba(255, 48, 37, 0.18);
+  border-left: 3px solid var(--accent);
+  padding: 9px 14px;
+  line-height: 1.5;
+}
+.s3-note {
+  margin-top: 14px;
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--sub);
+}
+
+/* ============== SLIDE 04 — A + G ============== */
+.s4-body { flex: 1; display: flex; flex-direction: column; }
+.s4-formula {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 240px;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin: 12px 0 4px;
+}
+.s4-formula .plus { color: var(--accent); margin: 0 0.12em; }
+.s4-subtitle {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin-bottom: 28px;
+  max-width: 920px;
+}
+.s4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border-top: 6px solid var(--ink);
+  margin-bottom: 26px;
+}
+.s4-col {
+  padding: 18px 20px;
+  border-right: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.s4-col:last-child {
+  border-right: none;
+  background: var(--ink);
+  color: var(--bg);
+}
+.s4-col-label {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sub);
+  margin-bottom: 8px;
+}
+.s4-col:last-child .s4-col-label { color: var(--accent); }
+.s4-col-headline {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-bottom: 14px;
+}
+.s4-col ul { list-style: none; padding: 0; }
+.s4-col li {
+  font-size: 17px;
+  line-height: 1.4;
+  padding: 6px 0;
+  color: var(--ink);
+}
+.s4-col:last-child li { color: var(--bg); }
+.s4-cta {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 6px 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+.s4-cta-bar {
+  background: var(--accent);
+}
+.s4-cta-content { padding: 4px 0; }
+.s4-cta-label {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.s4-cta-text {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+</style>
+</head>
+<body>
+
+<!-- ============== SLIDE 01 — Hero ============== -->
+<section class="slide">
+  <div class="pagenum">01 <span class="total">/ 04</span></div>
+  <div class="s1-body">
+    <div class="kicker s1-kicker">Feature · /goal</div>
+    <h1 class="s1-hero">/goal</h1>
+    <p class="s1-statement">設一條件。<br>Claude <span class="accent">跑到達成才停</span>。</p>
+    <div class="s1-footer">
+      <div class="brutal-bar"></div>
+      <div class="s1-meta">Claude Code 2.1.139 · 2026.05.12</div>
+      <div class="s1-toc">
+        <span class="item"><span class="num">02</span>寫條件</span>
+        <span class="item"><span class="num">03</span>vs Plan Mode</span>
+        <span class="item"><span class="num">04</span>+ Auto Mode</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SLIDE 02 — Three things ============== -->
+<section class="slide">
+  <div class="pagenum">02 <span class="total">/ 04</span></div>
+  <div class="s2-body">
+    <div class="kicker">Cookbook</div>
+    <h2 class="s2-title">寫一個跑得動的<br><span class="mono-inline">/goal</span></h2>
+    <p class="s2-subtitle">條件要寫得，光看 Claude 的輸出就能判斷達成沒</p>
+    <pre class="s2-code"><span class="cmd">/goal</span> test/auth 全過，npm run lint 乾淨，不要改其他測試檔</pre>
+    <ul class="s2-list">
+      <li><span class="num">01</span><span class="text"><strong>看得見的標準</strong><span>測試全過、build exit 0、清單清空都算</span></span></li>
+      <li><span class="num">02</span><span class="text"><strong>怎麼證明</strong><span>「npm test 不出錯」「git status 乾淨」</span></span></li>
+      <li><span class="num">03</span><span class="text"><strong>什麼不能動</strong><span>「不要動到其他測試檔」</span></span></li>
+      <li><span class="num">04</span><span class="text"><strong>想限時跑</strong><span>加一句「最多跑 20 輪」也可以</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============== SLIDE 03 — HOW vs DONE ============== -->
+<section class="slide">
+  <div class="pagenum">03 <span class="total">/ 04</span></div>
+  <div class="s3-body">
+    <div class="kicker">vs Plan Mode</div>
+    <h2 class="s3-title">How <span style="color:var(--sub)">vs</span> <span style="color:var(--accent)">Done</span></h2>
+    <p class="s3-subtitle">Plan 答「怎麼做」，<span style="font-family:var(--mono);color:var(--accent);font-weight:700;">/goal</span> 答「怎麼算做完」。兩個是接力，不是二選一。</p>
+    <div class="s3-grid">
+      <div class="s3-col">
+        <div class="s3-tag">動工前</div>
+        <h3 class="s3-h3">Plan Mode</h3>
+        <ul>
+          <li>只讀，不改檔案</li>
+          <li>邊探索邊寫計畫</li>
+          <li>等你核可才動工</li>
+          <li>陌生 codebase、想清楚再做</li>
+        </ul>
+      </div>
+      <div class="s3-col alt">
+        <div class="s3-tag">動工中</div>
+        <h3 class="s3-h3"><span class="mono-inline">/goal</span></h3>
+        <ul>
+          <li>直接動工</li>
+          <li>沒有討論環節</li>
+          <li>跑到條件成立才停</li>
+          <li>題目清楚、終點可驗證</li>
+        </ul>
+      </div>
+    </div>
+    <div class="s3-translate">
+      <span class="label">業務目標</span>
+      <span class="biz">「讓用戶從加入購物車到付款完成」</span>
+      <span class="arrow">↓ 翻成 Claude 看得到的證據 ↓</span>
+      <span class="label">/goal 條件</span>
+      <span class="cond">e2e/checkout 全過 · payment integration 通過 · lint 乾淨</span>
+    </div>
+    <p class="s3-note">業務目標放心裡，下指令時要拆成可驗證的訊號。</p>
+  </div>
+</section>
+
+<!-- ============== SLIDE 04 — A + G ============== -->
+<section class="slide">
+  <div class="pagenum">04 <span class="total">/ 04</span></div>
+  <div class="s4-body">
+    <div class="kicker">+ Auto Mode</div>
+    <h2 class="s4-formula">A <span class="plus">+</span> G</h2>
+    <p class="s4-subtitle">兩個是不同層級的「不打擾」，疊起來才能整夜跑</p>
+    <div class="s4-grid">
+      <div class="s4-col">
+        <div class="s4-col-label">A · 只開 Auto Mode</div>
+        <div class="s4-col-headline">工具不問<br>自己停</div>
+        <ul>
+          <li>每個工具呼叫自動放行</li>
+          <li>Claude 判斷做完就停</li>
+          <li>不會跨輪繼續</li>
+        </ul>
+      </div>
+      <div class="s4-col">
+        <div class="s4-col-label">G · 只開 /goal</div>
+        <div class="s4-col-headline">跑到底<br>但卡審批</div>
+        <ul>
+          <li>跑到條件成立才停</li>
+          <li>每個工具呼叫仍會問你</li>
+          <li>沒辦法放著走</li>
+        </ul>
+      </div>
+      <div class="s4-col">
+        <div class="s4-col-label">A + G · 兩個一起</div>
+        <div class="s4-col-headline">整夜<br>無人值守</div>
+        <ul>
+          <li>工具自動 + 輪次自動</li>
+          <li>條件達成才停</li>
+          <li>可以關電腦走人</li>
+        </ul>
+      </div>
+    </div>
+    <div class="s4-cta">
+      <div class="s4-cta-bar"></div>
+      <div class="s4-cta-content">
+        <div class="s4-cta-label">Setup</div>
+        <div class="s4-cta-text">升級 Claude Code 2.1.139；Auto Mode 在 Max / Team / Enterprise / API 可開。Pro 還沒有。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

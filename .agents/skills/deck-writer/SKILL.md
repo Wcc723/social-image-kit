@@ -1,12 +1,12 @@
 ---
 name: deck-writer
-description: 撰寫簡報內容（大綱、文案、表格、KPI、列點、流程圖）並輸出 Markdown，供 keynote skill 渲染為 .pen。重視每頁資訊密度，**避免純金句頁**。當使用者要求規劃簡報內容、寫投影片文案、整理簡報大綱、把主題拆成 N 頁、或要把資料整理成可演說的內容時觸發。**不負責 .pen 檔產生**（那是 keynote skill 的工作）。
+description: 撰寫簡報內容（大綱、文案、表格、KPI、列點、流程圖）並輸出 Markdown，供 slide-html 渲染為投影片圖檔。重視每頁資訊密度，**避免純金句頁**。當使用者要求規劃簡報內容、寫投影片文案、整理簡報大綱、把主題拆成 N 頁、或要把資料整理成可演說的內容時觸發。**不負責圖檔產生**（那是 slide-html 的工作）。
 ---
 
 # Deck Writer — 簡報內容撰寫器
 
 從一個主題出發，產出**每頁都有價值**的投影片內容（大綱 + 完整文案），落地為 Markdown 檔。
-本 skill 只負責**內容**（資訊密度、結構、文案）；視覺渲染請交給 sibling `keynote` skill。
+本 skill 只負責**內容**（資訊密度、結構、文案）；視覺渲染請交給 sibling `slide-html` skill。
 
 ---
 
@@ -16,22 +16,22 @@ description: 撰寫簡報內容（大綱、文案、表格、KPI、列點、流�
 - 「規劃一份…的簡報內容」「寫一份…的投影片大綱」
 - 「把 X 主題拆成 N 頁」「整理成投影片」
 - 「先寫文案再做投影片」
-- 「幫我做一份…的簡報」+ 尚未提供大綱／文案時——本 skill 先動，完成後再交給 keynote。
+- 「幫我做一份…的簡報」+ 尚未提供大綱／文案時——本 skill 先動，完成後再交給 slide-html。
 
 ---
 
-## 為什麼分離（與 keynote skill 的職責邊界）
+## 為什麼分離（與 slide-html skill 的職責邊界）
 
-| 範疇 | deck-writer（本 skill） | keynote skill |
+| 範疇 | deck-writer（本 skill） | slide-html skill |
 |---|---|---|
 | 大綱與張數規劃 | ✅ | ❌（消費 deck-writer 的輸出） |
 | 文案撰寫 | ✅ | ❌ |
 | 表格 / 流程 / 圖表內容 | ✅ | ❌（依內容渲染成視覺） |
-| Layout ID 標示 | ✅（每張標 L01–L20） | ✅（依此擺版） |
+| Layout ID 標示 | ✅（每張標 L01–L20） | 參考（當版面類型提示，不嚴格擺版） |
 | 比例 / 字級 / 美學決策 | ❌ | ✅ |
-| Pencil CLI / .pen 產出 | ❌ | ✅ |
+| HTML / PNG 產出 | ❌ | ✅ |
 
-**順序永遠是**：deck-writer skill（產 Markdown）→ 使用者檢視 → 使用者明確要求 keynote skill（產 .pen）。**不自動串接**。
+**順序永遠是**：deck-writer skill（產 Markdown）→ 使用者檢視 → 使用者明確要求 slide-html skill（產 PNG）。**不自動串接**。
 
 ---
 
@@ -55,7 +55,7 @@ description: 撰寫簡報內容（大綱、文案、表格、KPI、列點、流�
 - **Q2 核心訊息**：一句話寫出聽眾離場時要記住的事，或要他們做的下一步動作。
 - **Q3 張數規模**：短 5–8 / 標準 10–15 / 深度 20+。
 
-**比例與美學不在這裡問**——那是 keynote skill 的職責。本 skill 不問比例。
+**比例與美學不在這裡問**——那是 slide-html skill 的職責。本 skill 不問比例。
 
 ---
 
@@ -92,7 +92,7 @@ description: 撰寫簡報內容（大綱、文案、表格、KPI、列點、流�
 - **Takeaway**（一行重點）
 - **強元素**（可選）：Table / Chart / Mermaid / KPI / List / Concept（**避免 Quote**）
 
-### Layout 對照（Pencil Slides guide 編號）
+### Layout 對照（版面類型編號）
 
 | 用途 | Layout |
 |---|---|
@@ -246,7 +246,7 @@ N 件事頁的第 1 條決定讀者要不要看到第 5 條。最像 trivia / �
 - highlight: 2022（最低點）
 - caption: 「2022 觸底反彈」
 ```
-keynote skill 之後依此渲染。
+slide-html skill 之後依此渲染。
 
 #### Mermaid 流程圖
 直接內嵌 mermaid 語法：
@@ -256,7 +256,7 @@ flowchart LR
   B -->|yes| C[執行]
   B -->|no| D[退回]
 ```
-keynote 之後依此渲染為視覺流程（必要時退回成 L13 process layout）。
+slide-html 之後依此渲染為視覺流程（必要時退回成 L13 process layout）。
 
 #### KPI
 寫成單行強烈陳述：
@@ -281,7 +281,7 @@ keynote 之後依此渲染為視覺流程（必要時退回成 L13 process layou
 
 1. 取得當天日期：`date +%Y-%m-%d`
 2. 把主題轉成 slug（小寫、空白換 `-`、移除標點、限 40 字元）
-3. 建立資料夾（與 keynote skill 共用同一個 deck 目錄）：
+3. 建立資料夾（與 slide-html skill 共用同一個 deck 目錄）：
    ```bash
    mkdir -p <repo>/keynote/{YYYY-MM-DD}-{slug}
    ```
@@ -290,7 +290,7 @@ keynote 之後依此渲染為視覺流程（必要時退回成 L13 process layou
    <repo>/keynote/{YYYY-MM-DD}-{slug}/{slug}-content-v1.md
    ```
 
-### Markdown 結構（嚴格遵守，方便 keynote skill 消費）
+### Markdown 結構（嚴格遵守，方便 slide-html skill 消費）
 
 ```markdown
 ---
@@ -304,7 +304,7 @@ language: zh-TW
 
 # <主題標題>
 
-> 本檔由 deck-writer skill 產生。視覺渲染請交給 keynote skill。
+> 本檔由 deck-writer skill 產生。視覺渲染請交給 slide-html skill。
 
 ---
 
@@ -392,10 +392,10 @@ language: zh-TW
 ```
 ✅ 內容已寫入：<完整路徑>
 共 <N> 張，主要 layout：L04 → L09 → L17 → ...
-下一步：在對話中明確要求使用 keynote skill，並指向這份 .md，把內容渲染成 .pen。
+下一步：在對話中明確要求使用 slide-html skill，並指向這份 .md，把內容渲染成投影片 PNG。
 ```
 
-**不要自動進入 keynote skill**：保持職責分離，使用者可能想先審閱或重寫。
+**不要自動進入 slide-html skill**：保持職責分離，使用者可能想先審閱或重寫。
 
 ---
 
@@ -418,7 +418,7 @@ language: zh-TW
 
 ## Hard Rules（不可違反）
 
-1. **本 skill 不碰 .pen / Pencil CLI**——只輸出 Markdown，渲染交給 keynote skill。
+1. **本 skill 不碰 HTML / PNG 渲染**——只輸出 Markdown，渲染交給 slide-html。
 2. **預設省略傳統封面**——第一張就要有價值（金句 / KPI / 數據 / 強烈陳述）。L01 / L02 僅在使用者明確要求時用。
 3. **台灣風格白話文**：禁中國用語、翻譯腔、過度書面。
 4. **禁用「不是…而是…」句型**：硬規則。
@@ -427,9 +427,9 @@ language: zh-TW
 7. **不寫廢話開場**：「在這個…的時代」「眾所周知…」一律刪。
 8. Phase 1（受眾／核心訊息／張數）必問；Phase 3（大綱）必徵詢同意。
 9. **不修改既有版本檔案**：一律升版。
-10. **不自動進入 keynote skill**：產完 Markdown 即停下並提示使用者手動觸發。
+10. **不自動進入 slide-html skill**：產完 Markdown 即停下並提示使用者手動觸發。
 11. 強元素（table / chart / mermaid / KPI / list）為**建議級，不強制**；具體列點、定義拆解也是合理選擇。
-12. **數字 → chart spec、流程 → mermaid** 為偏好（讓 keynote 渲染時有更好素材），但不強制。
+12. **數字 → chart spec、流程 → mermaid** 為偏好（讓 slide-html 渲染時有更好素材），但不強制。
 13. **避免純金句頁**（L04 / L12 / Quote）：一張只放一句話資訊密度太低；除非使用者明確要求，否則改用「定義 + 列點 + 範例」之類有資訊量的頁。
 
 ---
@@ -453,7 +453,7 @@ language: zh-TW
  → Phase 3 排大綱（Layout ID + Takeaway + 強元素），徵詢同意
  → Phase 4 撰寫文案（白話文 / 禁「不是…而是…」/ 一張一個重點）
  → Phase 5 輸出 keynote/{date}-{slug}/{slug}-content-v1.md
- → Phase 6 提示使用者手動要求 keynote skill 渲染
+ → Phase 6 提示使用者手動要求 slide-html skill 渲染
 
 迭代：複製升版，永不覆寫。
 ```
