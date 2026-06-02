@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slide HTML Renderer"
+  short_description: "用 HTML/CSS 渲染固定尺寸 PNG 投影片"
+  brand_color: "#059669"
+  default_prompt: "Use $slide-html to render prepared slide content as HTML and PNG images."

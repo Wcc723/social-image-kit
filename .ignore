@@ -1,0 +1,4 @@
+# 給 Claude Code 的 @ 檔案選擇器 / ripgrep 用，與 .gitignore 分開。
+# respectGitignore:false 會讓 @ 連 .gitignore 忽略的檔案都列出，
+# 這裡專門把笨重、永遠不需要 @ 的目錄擋掉，避免 @ 被灌爆。
+node_modules/

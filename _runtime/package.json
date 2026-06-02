@@ -1,0 +1,14 @@
+{
+  "name": "keynote-runtime",
+  "version": "1.0.0",
+  "description": "Playwright-based HTML → PNG renderer for slide decks in this repo.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

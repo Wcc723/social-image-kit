@@ -1,0 +1,5 @@
+interface:
+  display_name: "Deck Writer"
+  short_description: "撰寫高資訊密度投影片內容、大綱、文案與版型提示流程"
+  brand_color: "#2563EB"
+  default_prompt: "Use $deck-writer to plan and write a high-density slide deck in Markdown."
